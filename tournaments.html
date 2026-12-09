@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tournaments | Rebound Ball</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #071426;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  background: #050e1b;
+  border-bottom: 2px solid #168cff;
+  padding: 18px 6%;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.brand span { color: #168cff; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-top: 14px;
+}
+
+nav a {
+  color: #dceaff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+nav a:hover { color: #57b4ff; }
+
+.hero {
+  padding: 65px 7%;
+  background: linear-gradient(110deg, #050e1b, #0b3159);
+  border-bottom: 1px solid #24415f;
+}
+
+.eyebrow {
+  color: #57b4ff;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 68px);
+  line-height: 1;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.hero h1 span { color: #168cff; }
+
+.hero p {
+  color: #a9b8ca;
+  max-width: 650px;
+  font-size: 17px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 6%;
+}
+
+section { margin-bottom: 55px; }
+
+.heading { margin-bottom: 22px; }
+
+.heading h2 {
+  font-size: 29px;
+  font-style: italic;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.heading p { color: #a9b8ca; margin-top: 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #10243d;
+  border: 1px solid #24415f;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card h3 { color: #57b4ff; }
+
+.card p, .card li { color: #d2deec; }
+
+.card ul { padding-left: 20px; }
+
+.panel {
+  background: #10243d;
+  border: 1px solid #24415f;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.panel h3 { color: #57b4ff; margin-top: 0; }
+
+.steps {
+  display: grid;
+  gap: 12px;
+}
+
+.step {
+  background: #10243d;
+  border-left: 4px solid #168cff;
+  border-radius: 7px;
+  padding: 16px;
+}
+
+.step strong { color: #57b4ff; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #10243d;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #24415f;
+}
+
+th {
+  background: #12345a;
+  color: #57b4ff;
+}
+
+td { color: #d2deec; }
+
+.note {
+  color: #a9b8ca;
+  font-size: 13px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 7px;
+  background: #168cff;
+  color: white;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button:hover { background: #0874db; }
+
+footer {
+  text-align: center;
+  padding: 28px 15px;
+  background: #050e1b;
+  border-top: 1px solid #24415f;
+  color: #a9b8ca;
+}
+
+footer strong { color: white; }
+
+@media(max-width: 600px) {
+  main { padding: 28px 5%; }
+  nav { gap: 11px; }
+  nav a { font-size: 11px; }
+  .hero { padding: 48px 6%; }
+  table { font-size: 13px; }
+  th, td { padding: 9px 6px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">REBOUND <span>BALL</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="how-to-play.html">How to Play</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="referee-centre.html">Referee Centre</a>
+    <a href="arena.html">The Arena</a>
+    <a href="official-rules/">Official Rules</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Compete. Perform. Win.</div>
+  <h1>The <span>Tournaments</span></h1>
+  <p>
+    Welcome to the Rebound Ball tournament centre.
+    Follow individual and team competitions, check
+    tournament formats, view standings and discover
+    who becomes champion.
+  </p>
+</div>
+
+<main>
+
+<section>
+  <div class="heading">
+    <h2>01 / Choose Your Competition</h2>
+    <p>Two ways to compete. One game.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Individual Tournaments</h3>
+      <p>Compete on your own. Every player fights for individual glory and the tournament title.</p>
+      <ul>
+        <li>Individual fixtures</li>
+        <li>Player standings</li>
+        <li>Semi-finals</li>
+        <li>Final and champion</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Team Tournaments</h3>
+      <p>Represent your team and compete together for the Rebound Ball championship.</p>
+      <ul>
+        <li>Team fixtures</li>
+        <li>Team standings</li>
+        <li>Knockout stages</li>
+        <li>Team champions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="heading">
+    <h2>02 / Individual Tournament Format</h2>
+    <p>The established four-player tournament format.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Regular Season</h3>
+    <p>
+      Every player plays every other player twice.
+      This gives everyone a fair chance to compete
+      before the knockout stages.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>Semi-finals</h3>
+    <div class="steps">
+      <div class="step">
+        <strong>Semi-final 1:</strong> 1st place vs 3rd place
+      </div>
+      <div class="step">
+        <strong>Semi-final 2:</strong> 2nd place vs 4th place
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>The Final</h3>
+    <p>
+      The two semi-final winners compete in the final.
+      The winner becomes the tournament champion.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="heading">
+    <h2>03 / Team Tournament Format</h2>
+    <p>Team competitions bring players together.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Group Stage</h3>
+      <p>Teams can compete in groups, earning points through their results.</p>
+    </div>
+
+    <div class="card">
+      <h3>Knockout Stage</h3>
+      <p>Qualified teams progress through elimination rounds.</p>
+    </div>
+
+    <div class="card">
+      <h3>Team Final</h3>
+      <p>The finalists compete for the team tournament championship.</p>
+    </div>
+  </div>
+
+  <p class="note">
+    Team tournament formats can vary depending on the
+    number of teams and the competition rules.
+  </p>
+</section>
+
+<section>
+  <div class="heading">
+    <h2>04 / Standings & Points</h2>
+    <p>Follow how players or teams are performing.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Example Standings Table</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Position</th>
+          <th>Player / Team</th>
+          <th>Played</th>
+          <th>Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Example A</td><td>0</td><td>0</td></tr>
+        <tr><td>2</td><td>Example B</td><td>0</td><td>0</td></tr>
+        <tr><td>3</td><td>Example C</td><td>0</td><td>0</td></tr>
+        <tr><td>4</td><td>Example D</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">
+      Example layout only. Actual standings will be added
+      when tournament results are entered.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="heading">
+    <h2>05 / Fixtures & Results</h2>
+    <p>Keep track of every tournament match.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Fixtures</h3>
+      <p>See upcoming matches, opponents and tournament rounds.</p>
+    </div>
+
+    <div class="card">
+      <h3>Results</h3>
+      <p>Record final scores and see which players or teams progress.</p>
+    </div>
+
+    <div class="card">
+      <h3>Champions</h3>
+      <p>Celebrate tournament winners and championship performances.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="heading">
+    <h2>06 / Tournament Rules</h2>
+    <p>Every competition follows the official game rules.</p>
+  </div>
+
+  <div class="panel">
+    <ul>
+      <li>Matches follow the official Rebound Ball rules.</li>
+      <li>Referees oversee matches and make decisions.</li>
+      <li>Players and teams must respect their opponents.</li>
+      <li>Tournament organisers publish the competition schedule.</li>
+      <li>Results determine standings and qualification.</li>
+    </ul>
+    <a class="button" href="official-rules/">Read Official Rules</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>REBOUND BALL</strong>
+  <p>The Tournament Centre</p>
+  <p class="note">Compete with skill. Play with respect.</p>
+</footer>
+
+</body>
+</html>
