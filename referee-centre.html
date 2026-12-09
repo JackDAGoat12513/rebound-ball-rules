@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referee Centre | Rebound Ball</title>
+
+<style>
+:root {
+  --navy: #071426;
+  --blue: #168cff;
+  --light-blue: #57b4ff;
+  --white: #ffffff;
+  --muted: #a9b8ca;
+  --panel: #10243d;
+  --border: #24415f;
+  --green: #27c77a;
+  --red: #ff5555;
+  --yellow: #ffc83d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  background: #050e1b;
+  border-bottom: 2px solid var(--blue);
+  padding: 18px 6%;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+nav a {
+  color: #dceaff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--light-blue);
+}
+
+.hero {
+  padding: 65px 7%;
+  background:
+    linear-gradient(110deg, rgba(5,14,27,.98), rgba(7,35,67,.88));
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  color: var(--light-blue);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 66px);
+  line-height: 1;
+  margin: 15px 0;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 6%;
+}
+
+section {
+  margin-bottom: 55px;
+  scroll-margin-top: 20px;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 29px;
+  margin: 0 0 5px;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card h3 {
+  margin-top: 0;
+  color: var(--light-blue);
+}
+
+.card p, .card li {
+  color: #d2deec;
+}
+
+.card ul {
+  padding-left: 20px;
+}
+
+.rule-list {
+  display: grid;
+  gap: 12px;
+}
+
+.rule {
+  background: var(--panel);
+  border-left: 4px solid var(--blue);
+  border-radius: 7px;
+  padding: 16px 19px;
+}
+
+.rule strong {
+  color: var(--light-blue);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 5px;
+  color: #071426;
+  font-weight: 900;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.blue-card { background: #55aaff; }
+.yellow-card { background: var(--yellow); }
+.red-card { background: #ff5555; }
+
+.quiz-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.question {
+  margin: 22px 0;
+  padding: 17px;
+  background: #0a1a2d;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.question h3 {
+  margin-top: 0;
+  font-size: 17px;
+}
+
+.option {
+  display: block;
+  padding: 11px 13px;
+  margin: 8px 0;
+  background: #142d49;
+  border: 1px solid #315273;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: var(--light-blue);
+}
+
+.option input {
+  margin-right: 9px;
+  accent-color: var(--blue);
+}
+
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover {
+  background: #0874db;
+}
+
+button.secondary {
+  background: #29425e;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.result {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 9px;
+  background: #0a1a2d;
+  border: 1px solid var(--border);
+}
+
+.result.success {
+  border-color: var(--green);
+}
+
+.result.fail {
+  border-color: var(--red);
+}
+
+.study-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.study-card h3 {
+  color: var(--light-blue);
+  margin-top: 0;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 28px 15px;
+  background: #050e1b;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+footer strong {
+  color: var(--white);
+}
+
+@media(max-width: 600px) {
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  main {
+    padding: 28px 5%;
+  }
+
+  .hero {
+    padding: 48px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">REBOUND <span>BALL</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="how-to-play.html">How to Play</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="referee-centre.html">Referee Centre</a>
+    <a href="arena.html">The Arena</a>
+    <a href="official-rules/">Official Rules</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Rebound Ball Officials</div>
+  <h1>The Referee <span>Centre</span></h1>
+  <p>
+    Learn the rules, understand your responsibilities,
+    practise making decisions and test your knowledge
+    before becoming a qualified Rebound Ball referee.
+  </p>
+</div>
+
+<main>
+
+<section>
+  <div class="section-heading">
+    <h2>01 / Referee Responsibilities</h2>
+    <p>What every referee needs to know.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Control the Match</h3>
+      <p>Make sure the match starts correctly and players follow the rules.</p>
+    </div>
+
+    <div class="card">
+      <h3>Make Goal Decisions</h3>
+      <p>Decide whether a ball has legally hit the rebounder and counts as a goal.</p>
+    </div>
+
+    <div class="card">
+      <h3>Manage MINE Calls</h3>
+      <p>Make sure players follow the MINE rule and restart correctly.</p>
+    </div>
+
+    <div class="card">
+      <h3>Give Cards</h3>
+      <p>Use blue, yellow and red cards when required by the rules.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <h2>02 / Important Rules</h2>
+    <p>Know these rules before refereeing a match.</p>
+  </div>
+
+  <div class="rule-list">
+    <div class="rule">
+      <strong>Match length:</strong> Matches are first to 3 goals. There is no win-by-two rule.
+    </div>
+
+    <div class="rule">
+      <strong>Starting play:</strong> The referee or both players decide who starts.
+    </div>
+
+    <div class="rule">
+      <strong>After a goal:</strong> The player who conceded the goal starts the next play.
+    </div>
+
+    <div class="rule">
+      <strong>Side walls:</strong> The ball remains in play when it hits a side wall.
+    </div>
+
+    <div class="rule">
+      <strong>Ceiling:</strong> If the ball hits the ceiling, play continues.
+    </div>
+
+    <div class="rule">
+      <strong>Hands:</strong> Players cannot use their hands, except when the referee permits a pickup and drop.
+    </div>
+
+    <div class="rule">
+      <strong>MINE:</strong> When the ball is behind the rebounder, a player can call MINE and must take the ball back. If nobody calls MINE, the opponent must cross halfway before challenging.
+    </div>
+
+    <div class="rule">
+      <strong>Goal decisions:</strong> The referee decides whether contact with the rebounder, frame or bar counts as a goal.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <h2>03 / The Cards</h2>
+    <p>Understand what happens when each card is given.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <span class="badge blue-card">BLUE CARD</span>
+      <h3>Blue Card Restart</h3>
+      <p>The defender restarts within 2 feet of the rebounder.</p>
+      <p>The attacker receives 3 dribbles from between halfway and the far wall.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge yellow-card">YELLOW CARD</span>
+      <h3>Penalty Kick</h3>
+      <p>A penalty kick is taken from halfway.</p>
+      <p>The player receiving the yellow card kneels beside the rebounder.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge red-card">RED CARD</span>
+      <h3>Match Ends</h3>
+      <p>The opponent receives 1 additional goal and the match ends.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <h2>04 / Practice Quiz</h2>
+    <p>Try these five questions to test your basic knowledge.</p>
+  </div>
+
+  <div class="quiz-box">
+    <div id="practice-questions"></div>
+    <button id="practice-submit" onclick="gradePractice()">Check Answers</button>
+    <div id="practice-result" class="result" aria-live="polite"></div>
+    <button id="practice-retry" class="secondary" onclick="resetPractice()" hidden>Try Again</button>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <h2>05 / Referee Qualification Exam</h2>
+    <p>Think you know the rules? Take the full 10-question exam.</p>
+  </div>
+
+  <div class="quiz-box">
+    <p><strong>Exam requirements:</strong></p>
+    <ul>
+      <li>10 multiple-choice questions.</li>
+      <li>Each question is worth 1 point.</li>
+      <li>You need at least 8 out of 10 to pass.</li>
+      <li>You can retry the exam if you do not pass.</li>
+    </ul>
+
+    <div id="exam-questions"></div>
+
+    <button id="exam-submit" onclick="gradeExam()">Submit Exam</button>
+
+    <div id="exam-result" class="result" aria-live="polite"></div>
+
+    <button id="exam-retry" class="secondary" onclick="resetExam()" hidden>Retake Exam</button>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <h2>06 / Referee Study Guide</h2>
+    <p>Study these topics before attempting your qualification exam.</p>
+  </div>
+
+  <div class="grid">
+    <div class="study-card">
+      <h3>Match Basics</h3>
+      <p>Rebound Ball is normally played 1v1. A match finishes when a player reaches 3 goals. There is no win-by-two rule.</p>
+    </div>
+
+    <div class="study-card">
+      <h3>Starting a Match</h3>
+      <p>The referee or players together decide who starts. After a goal, the player who conceded starts the next play.</p>
+    </div>
+
+    <div class="study-card">
+      <h3>The Ball and Walls</h3>
+      <p>The ball stays in play when it hits a side wall. A ceiling hit also means play continues.</p>
+    </div>
+
+    <div class="study-card">
+      <h3>Hands</h3>
+      <p>Players cannot use their hands unless the referee permits a pickup and drop.</p>
+    </div>
+
+    <div class="study-card">
+      <h3>MINE Rule</h3>
+      <p>When the ball is behind the rebounder, a player can call MINE and must take the ball back. Without a MINE call, the opponent must cross halfway before challenging.</p>
+    </div>
+
+    <div class="study-card">
+      <h3>Blue Card</h3>
+      <p>The defender restarts within 2 feet of the rebounder. The attacker gets 3 dribbles from between halfway and the far wall.</p>
+    </div>
+
+    <div class="study-card">
+      <h3>Yellow Card</h3>
+      <p>A penalty kick is taken from halfway. The player receiving the yellow card kneels beside the rebounder.</p>
+    </div>
+
+    <div class="study-card">
+      <h3>Red Card</h3>
+      <p>The opponent gets 1 additional goal and the match ends.</p>
+    </div>
+
+    <div class="study-card">
+      <h3>Goal Decisions</h3>
+      <p>The referee decides whether contact with the rebounder, frame or bar counts as a goal. If the ball hits the side wall, play continues.</p>
+    </div>
+
+    <div class="study-card">
+      <h3>Fair Play</h3>
+      <p>Be fair to both players, apply the rules consistently, and explain important decisions clearly.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>REBOUND BALL</strong>
+  <p>Official Referee Centre</p>
+  <p class="small-note">Learn the rules. Make the calls. Respect the game.</p>
+</footer>
+
+<script>
+const practiceData = [
+  {
+    q: "How many goals are needed to win a standard match?",
+    options: ["2", "3", "5", "10"],
+    answer: 1
+  },
+  {
+    q: "What happens after a goal?",
+    options: [
+      "The scorer starts",
+      "The player who conceded starts",
+      "The referee starts",
+      "Both players leave"
+    ],
+    answer: 1
+  },
+  {
+    q: "What happens if the ball hits the ceiling?",
+    options: [
+      "The match ends",
+      "The opponent gets a goal",
+      "Play continues",
+      "The referee gives a yellow card"
+    ],
+    answer: 2
+  },
+  {
+    q: "What does a red card do?",
+    options: [
+      "Gives a free dribble",
+      "Gives the opponent 1 goal and ends the match",
+      "Restarts the match",
+      "Changes who starts"
+    ],
+    answer: 1
+  },
+  {
+    q: "How many dribbles does the attacker receive after a blue card?",
+    options: ["1", "2", "3", "5"],
+    answer: 2
+  }
+];
+
+const examData = [
+  {
+    q: "How many goals are needed to win a standard Rebound Ball match?",
+    options: ["1", "3", "5", "7"],
+    answer: 1
+  },
+  {
+    q: "Is there a win-by-two rule?",
+    options: ["Yes", "No", "Only in finals", "Only in tournaments"],
+    answer: 1
+  },
+  {
+    q: "Who starts after a goal?",
+    options: [
+      "The player who scored",
+      "The player who conceded",
+      "The referee",
+      "Both players together"
+    ],
+    answer: 1
+  },
+  {
+    q: "What happens when the ball hits a side wall?",
+    options: [
+      "The match ends",
+      "The opponent gets a goal",
+      "The ball is out",
+      "Play continues"
+    ],
+    answer: 3
+  },
+  {
+    q: "What happens when the ball hits the ceiling?",
+    options: [
+      "Play continues",
+      "The opponent gets a goal",
+      "A yellow card is given",
+      "The match restarts"
+    ],
+    answer: 0
+  },
+  {
+    q: "When a player calls MINE, what must they do?",
+    options: [
+      "Give the ball to the opponent",
+      "Take the ball back",
+      "Stop playing",
+      "Wait for a goal"
+    ],
+    answer: 1
+  },
+  {
+    q: "If nobody calls MINE, what must the opponent do before challenging?",
+    options: [
+      "Touch the rebounder",
+      "Wait for the referee",
+      "Cross halfway",
+      "Give the ball away"
+    ],
+    answer: 2
+  },
+  {
+    q: "Where does the defender restart after a blue card?",
+    options: [
+      "At halfway",
+      "Within 2 feet of the rebounder",
+      "At the far wall",
+      "Anywhere on the court"
+    ],
+    answer: 1
+  },
+  {
+    q: "What happens after a yellow card?",
+    options: [
+      "The match immediately ends",
+      "The opponent gets 3 goals",
+      "A penalty is taken from halfway and the yellow-carded player kneels beside the rebounder",
+      "The match restarts with no penalty"
+    ],
+    answer: 2
+  },
+  {
+    q: "What happens after a red card?",
+    options: [
+      "The opponent gets 3 dribbles",
+      "The opponent gets 1 additional goal and the match ends",
+      "The player gets another chance",
+      "The match continues normally"
+    ],
+    answer: 1
+  }
+];
+
+function renderQuiz(data, containerId, name) {
+  const container = document.getElementById(containerId);
+
+  container.innerHTML = data.map((item, index) => `
+    <div class="question">
+      <h3>${index + 1}. ${item.q}</h3>
+      ${item.options.map((option, optionIndex) => `
+        <label class="option">
+          <input type="radio"
+            name="${name}-${index}"
+            value="${optionIndex}">
+          ${option}
+        </label>
+      `).join("")}
+    </div>
+  `).join("");
+}
+
+function calculateScore(data, name) {
+  let score = 0;
+  let unanswered = 0;
+
+  data.forEach((item, index) => {
+    const selected = document.querySelector(
+      `input[name="${name}-${index}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (Number(selected.value) === item.answer) {
+      score++;
+    }
+  });
+
+  return { score, unanswered };
+}
+
+function lockQuiz(data, name) {
+  data.forEach((item, index) => {
+    document.querySelectorAll(
+      `input[name="${name}-${index}"]`
+    ).forEach(input => input.disabled = true);
+  });
+}
+
+function gradePractice() {
+  const result = calculateScore(practiceData, "practice");
+
+  if (result.unanswered > 0) {
+    alert("Please answer all 5 questions first!");
+    return;
+  }
+
+  lockQuiz(practiceData, "practice");
+
+  const box = document.getElementById("practice-result");
+  box.style.display = "block";
+  box.className = "result " + (result.score >= 4 ? "success" : "fail");
+
+  box.innerHTML = `
+    <h3>Your Score: ${result.score}/5</h3>
+    <p>${result.score >= 4
+      ? "Great work! You understand the basics."
+      : "Keep practising and read the study guide again."}</p>
+  `;
+
+  document.getElementById("practice-submit").hidden = true;
+  document.getElementById("practice-retry").hidden = false;
+}
+
+function resetPractice() {
+  renderQuiz(practiceData, "practice-questions", "practice");
+  document.getElementById("practice-result").style.display = "none";
+  document.getElementById("practice-submit").hidden = false;
+  document.getElementById("practice-retry").hidden = true;
+}
+
+function gradeExam() {
+  const result = calculateScore(examData, "exam");
+
+  if (result.unanswered > 0) {
+    alert("Please answer all 10 questions before submitting!");
+    return;
+  }
+
+  lockQuiz(examData, "exam");
+
+  const passed = result.score >= 8;
+  const box = document.getElementById("exam-result");
+
+  box.style.display = "block";
+  box.className = "result " + (passed ? "success" : "fail");
+
+  box.innerHTML = passed
+    ? `
+      <h2>YOU PASSED!</h2>
+      <h3>Your Score: ${result.score}/10</h3>
+      <p>Congratulations! You have passed the Rebound Ball referee knowledge exam.</p>
+      <p><strong>Next step:</strong> Your result is a knowledge qualification. Official referee appointment may require confirmation by the Rebound Ball organisers.</p>
+    `
+    : `
+      <h2>NOT PASSED YET</h2>
+      <h3>Your Score: ${result.score}/10</h3>
+      <p>You need 8/10 to pass. Study the guide and try again!</p>
+    `;
+
+  document.getElementById("exam-submit").hidden = true;
+  document.getElementById("exam-retry").hidden = false;
+}
+
+function resetExam() {
+  renderQuiz(examData, "exam-questions", "exam");
+  document.getElementById("exam-result").style.display = "none";
+  document.getElementById("exam-submit").hidden = false;
+  document.getElementById("exam-retry").hidden = true;
+}
+
+renderQuiz(practiceData, "practice-questions", "practice");
+renderQuiz(examData, "exam-questions", "exam");
+</script>
+
+</body>
+</html>
