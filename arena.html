@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Arena | Rebound Ball</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#071426;
+ color:white;
+}
+header{
+ padding:20px 7%;
+ background:#091b33;
+ border-bottom:2px solid #147cff;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{
+ font-size:25px;
+ font-weight:900;
+ font-style:italic;
+ letter-spacing:1px;
+}
+.logo span{color:#1684ff}
+nav{display:flex;flex-wrap:wrap;gap:16px}
+nav a{
+ color:#d9e8ff;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+}
+nav a:hover{color:#1684ff}
+.hero{
+ text-align:center;
+ padding:65px 20px 35px;
+ background:linear-gradient(135deg,#0b2342,#071426);
+}
+.tag{
+ color:#2992ff;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+h1{
+ font-size:clamp(38px,7vw,65px);
+ font-style:italic;
+ margin:14px 0;
+}
+.hero p{color:#b9cbe0;line-height:1.6}
+main{max-width:1100px;margin:auto;padding:25px 20px 70px}
+.section-title{
+ font-size:27px;
+ font-style:italic;
+ margin:25px 0 10px;
+}
+.description{color:#aebfd4;line-height:1.6}
+.court-card{
+ background:#10233d;
+ border:1px solid #284566;
+ border-radius:16px;
+ padding:20px;
+ margin-top:25px;
+}
+.court{
+ position:relative;
+ width:min(100%,650px);
+ aspect-ratio:1.35;
+ margin:10px auto;
+ border:5px solid #dcecff;
+ border-radius:12px;
+ background:#277c52;
+ overflow:hidden;
+ box-shadow:0 12px 35px #0006;
+}
+.court:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:repeating-linear-gradient(
+  0deg,
+  #ffffff08 0px,
+  #ffffff08 35px,
+  transparent 35px,
+  transparent 70px
+ );
+ pointer-events:none;
+}
+.half-line{
+ position:absolute;
+ left:50%;
+ top:0;
+ height:100%;
+ border-left:2px dashed #ffffffbb;
+}
+.center-circle{
+ position:absolute;
+ left:50%;
+ top:50%;
+ width:22%;
+ aspect-ratio:1;
+ border:2px solid #ffffffbb;
+ border-radius:50%;
+ transform:translate(-50%,-50%);
+}
+.goal-area{
+ position:absolute;
+ top:25%;
+ height:50%;
+ width:16%;
+ border:2px solid #ffffffbb;
+}
+.goal-left{left:0;border-left:0}
+.goal-right{right:0;border-right:0}
+.rebounder{
+ position:absolute;
+ right:3%;
+ top:36%;
+ height:28%;
+ width:5%;
+ min-width:17px;
+ border:4px solid #d9e9ff;
+ background:#142b47;
+ border-radius:5px;
+ box-shadow:0 0 15px #ffffff99;
+}
+.rebounder:after{
+ content:"";
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:5px;
+ height:70%;
+ background:#1684ff;
+}
+.point{
+ position:absolute;
+ background:#071426;
+ border:2px solid #60adff;
+ color:white;
+ border-radius:8px;
+ padding:7px 9px;
+ font-size:11px;
+ font-weight:bold;
+ cursor:pointer;
+ z-index:3;
+ box-shadow:0 3px 10px #0005;
+}
+.point:hover,.point:focus{
+ background:#1684ff;
+ outline:2px solid white;
+}
+.p1{left:3%;top:5%}
+.p2{left:39%;top:5%}
+.p3{left:38%;bottom:5%}
+.p4{right:1%;top:5%}
+.p5{left:3%;bottom:5%}
+.ball{
+ position:absolute;
+ left:30%;
+ top:48%;
+ width:17px;
+ height:17px;
+ border-radius:50%;
+ background:#fff;
+ border:3px solid #142b47;
+ box-shadow:0 0 10px #fff;
+ z-index:2;
+}
+.court-caption{
+ text-align:center;
+ color:#9eb6d2;
+ font-size:12px;
+ margin-top:15px;
+}
+.info-panel{
+ margin-top:20px;
+ background:#091a30;
+ border:1px solid #284566;
+ border-radius:12px;
+ padding:20px;
+ min-height:115px;
+}
+.info-panel h3{margin:0 0 8px;color:#50a4ff}
+.info-panel p{margin:0;color:#c2d1e3;line-height:1.6}
+.key{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:15px;
+ margin-top:15px;
+ color:#c2d1e3;
+ font-size:12px;
+}
+.key span{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.details{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+ margin-top:20px;
+}
+.detail{
+ background:#10233d;
+ border:1px solid #284566;
+ border-radius:12px;
+ padding:19px;
+}
+.detail h3{color:#4da1ff;margin-top:0}
+.detail p{color:#b9cbe0;line-height:1.6;font-size:14px}
+footer{
+ text-align:center;
+ padding:30px 15px;
+ background:#06101f;
+ color:#8299b5;
+ font-size:12px;
+ border-top:1px solid #1e3858;
+}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .court-card{padding:10px}
+ .point{font-size:9px;padding:5px 6px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">REBOUND <span>BALL</span></div>
+ <nav>
+  <a href="index.html">HOME</a>
+  <a href="how-to-play.html">HOW TO PLAY</a>
+  <a href="tournaments.html">TOURNAMENTS</a>
+  <a href="referee-centre.html">REFEREE CENTRE</a>
+  <a href="arena.html">THE ARENA</a>
+  <a href="official-rules/">OFFICIAL RULES</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="tag">EXPLORE THE GAME</div>
+ <h1>THE ARENA</h1>
+ <p>Every angle matters. Explore the Rebound Ball playing area<br>
+ and learn what makes the arena unique.</p>
+</section>
+
+<main>
+ <h2 class="section-title">THE COURT LAYOUT</h2>
+ <p class="description">
+ Explore the interactive court diagram below. Tap any blue label
+ to learn about that part of the Rebound Ball arena.
+ </p>
+
+ <div class="court-card">
+  <div class="court">
+   <div class="half-line"></div>
+   <div class="center-circle"></div>
+   <div class="goal-area goal-left"></div>
+   <div class="goal-area goal-right"></div>
+   <div class="rebounder"></div>
+   <div class="ball"></div>
+
+   <button class="point p1" onclick="showInfo('walls')">WALLS</button>
+   <button class="point p2" onclick="showInfo('half')">HALFWAY</button>
+   <button class="point p3" onclick="showInfo('playing')">PLAYING AREA</button>
+   <button class="point p4" onclick="showInfo('rebounder')">REBOUNDER</button>
+   <button class="point p5" onclick="showInfo('surface')">FLOOR</button>
+  </div>
+
+  <div class="court-caption">
+   ILLUSTRATIVE TOP-DOWN COURT DIAGRAM — NOT TO SCALE
+  </div>
+
+  <div class="info-panel" id="info">
+   <h3>Welcome to The Arena</h3>
+   <p>Tap one of the blue labels on the court to discover more.</p>
+  </div>
+ </div>
+
+ <h2 class="section-title">INSIDE THE ARENA</h2>
+ <p class="description">Get familiar with the main parts of a Rebound Ball court.</p>
+
+ <div class="details">
+  <div class="detail">
+   <h3>The Rebounder</h3>
+   <p>The main target of the game. Players aim their shots at the rebounder to score.</p>
+  </div>
+  <div class="detail">
+   <h3>The Walls</h3>
+   <p>The arena is enclosed by walls. The ball can hit the side walls and remain in play.</p>
+  </div>
+  <div class="detail">
+   <h3>The Playing Area</h3>
+   <p>Players compete inside the enclosed court. There is no traditional out-of-bounds line.</p>
+  </div>
+  <div class="detail">
+   <h3>The Floor</h3>
+   <p>Rebound Ball is played on an indoor artificial-turf surface.</p>
+  </div>
+ </div>
+</main>
+
+<footer>
+ REBOUND BALL · THE ARENA<br>
+ ONE GAME. NO LIMITS. ALL SKILL.
+</footer>
+
+<script>
+function showInfo(part){
+ const info=document.getElementById("info");
+ const content={
+  walls:{
+   title:"THE WALLS",
+   text:"The arena is enclosed by walls. Side-wall contact does not stop play, and the ball remains in play."
+  },
+  half:{
+   title:"THE HALFWAY LINE",
+   text:"The halfway line divides the court into two sides. It is important for the MINE rule and certain restarts."
+  },
+  playing:{
+   title:"THE PLAYING AREA",
+   text:"Players compete inside the enclosed arena. There is no traditional out-of-bounds line."
+  },
+  rebounder:{
+   title:"THE REBOUNDER",
+   text:"The rebounder is the main target. It is positioned around the centre of its side of the court. Contact with the rebounder or its frame can count as a goal depending on how the ball makes contact."
+  },
+  surface:{
+   title:"THE FLOOR",
+   text:"Rebound Ball is played on indoor artificial turf, giving players a surface to move, control the ball and compete."
+  }
+ };
+ info.innerHTML="<h3>"+content[part].title+"</h3><p>"+content[part].text+"</p>";
+}
+</script>
+
+</body>
+</html>
