@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tournaments | Rebound Ball</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.tournament-hero {
+    text-align:center;
+    padding:65px 20px;
+}
+.tournament-hero h1 {
+    font-size:clamp(2.2rem,6vw,3.7rem);
+    color:#ffd600;
+    margin-bottom:12px;
+}
+.tournament-section {
+    max-width:1050px;
+    margin:35px auto;
+    padding:25px;
+    background:#101d38;
+    border:1px solid #263d65;
+    border-radius:16px;
+}
+.tournament-section h2 {
+    color:#ffd600;
+    margin-bottom:15px;
+}
+.tournament-section p {
+    line-height:1.6;
+}
+.tournament-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+.tournament-card {
+    background:#17294a;
+    border:1px solid #304a75;
+    padding:20px;
+    border-radius:12px;
+}
+.tournament-card h3 {
+    color:#ffd600;
+    margin-bottom:8px;
+}
+.creator-form {
+    display:grid;
+    gap:15px;
+}
+.creator-form label {
+    font-weight:bold;
+    display:block;
+    margin-bottom:6px;
+}
+.creator-form input,
+.creator-form select,
+.creator-form button {
+    font:inherit;
+}
+.creator-form input,
+.creator-form select {
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #526b91;
+    background:#0b1730;
+    color:white;
+}
+.creator-button {
+    background:#ffd600;
+    color:#101a30;
+    border:0;
+    border-radius:9px;
+    padding:12px 18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:transform .2s,background .2s;
+}
+.creator-button:hover {
+    transform:translateY(-2px);
+    background:#ffe65c;
+}
+.secondary-button {
+    background:#2457a6;
+    color:white;
+}
+.danger-button {
+    background:#a52c3c;
+    color:white;
+}
+.participant-row {
+    display:flex;
+    gap:10px;
+    margin-bottom:9px;
+    align-items:center;
+}
+.participant-row input {
+    flex:1;
+}
+.participant-row button {
+    flex-shrink:0;
+}
+.generated-area {
+    margin-top:25px;
+}
+.generated-area h3 {
+    color:#ffd600;
+    margin:22px 0 12px;
+}
+.match-card {
+    background:#17294a;
+    border:1px solid #304a75;
+    border-radius:10px;
+    padding:14px;
+    margin-bottom:10px;
+}
+.match-card strong {
+    color:#ffd600;
+}
+.match-entry {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+    margin-top:10px;
+}
+.match-entry input {
+    width:65px;
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #526b91;
+    background:#0b1730;
+    color:white;
+}
+.match-entry button {
+    padding:8px 12px;
+}
+.table-wrap {
+    overflow-x:auto;
+}
+.tournament-table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:480px;
+}
+.tournament-table th,
+.tournament-table td {
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #304a75;
+}
+.tournament-table th {
+    color:#ffd600;
+    background:#17294a;
+}
+.tournament-table td:first-child,
+.tournament-table th:first-child {
+    text-align:left;
+}
+.small-note {
+    color:#b8c7df;
+    font-size:.9rem;
+}
+.saved-item {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    padding:13px;
+    background:#17294a;
+    border-radius:9px;
+    margin-bottom:10px;
+}
+.status-message {
+    margin-top:12px;
+    color:#ffd600;
+    font-weight:bold;
+}
+@media(max-width:600px) {
+    .tournament-section {
+        margin:20px 10px;
+        padding:17px;
+    }
+    .participant-row {
+        flex-wrap:wrap;
+    }
+    .participant-row input {
+        min-width:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="site-logo">REBOUND <span>BALL</span></a>
+</header>
+
+<nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="how-to-play.html">How to Play</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="referee-centre.html">Referee Centre</a>
+    <a href="arena.html">The Arena</a>
+    <a href="official-rules.html">Official Rules</a>
+</nav>
+
+<main>
+
+<section class="tournament-hero">
+    <h1>TOURNAMENTS</h1>
+    <p>Compete. Win. Become a Rebound Ball champion.</p>
+</section>
+
+<section class="tournament-section">
+    <h2>Official Tournament Types</h2>
+    <div class="tournament-grid">
+        <div class="tournament-card">
+            <h3>Individual Tournaments</h3>
+            <p>Compete individually against other Rebound Ball players.</p>
+        </div>
+        <div class="tournament-card">
+            <h3>Team Tournaments</h3>
+            <p>Build a team and compete against other teams.</p>
+        </div>
+    </div>
+</section>
+
+<section class="tournament-section">
+    <h2>Create Your Own Tournament</h2>
+    <p>Set up your own competition. Add your players or teams and generate your fixtures automatically.</p>
+
+    <form class="creator-form" id="creator-form">
+
+        <div>
+            <label for="tournament-name">Tournament name</label>
+            <input id="tournament-name" type="text" placeholder="Example: Summer Championship" required>
+        </div>
+
+        <div>
+            <label for="tournament-type">Tournament type</label>
+            <select id="tournament-type">
+                <option value="Individual">Individual</option>
+                <option value="Team">Team</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="tournament-format">Tournament format</label>
+            <select id="tournament-format">
+                <option value="round-robin">Round Robin — everyone plays everyone once</option>
+                <option value="home-away">Home and Away — everyone plays twice</option>
+                <option value="knockout">Knockout — lose and you're eliminated</option>
+            </select>
+        </div>
+
+        <div>
+            <label id="participant-label">Players</label>
+            <div id="participants">
+                <div class="participant-row">
+                    <input type="text" class="participant-input" placeholder="Enter first player" required>
+                    <button type="button" class="creator-button danger-button remove-participant">Remove</button>
+                </div>
+                <div class="participant-row">
+                    <input type="text" class="participant-input" placeholder="Enter second player" required>
+                    <button type="button" class="creator-button danger-button remove-participant">Remove</button>
+                </div>
+            </div>
+            <button type="button" class="creator-button secondary-button" id="add-participant">+ Add another</button>
+        </div>
+
+        <button type="submit" class="creator-button">Create Tournament & Generate Fixtures</button>
+    </form>
+
+    <div id="creator-message" class="status-message" role="status"></div>
+</section>
+
+<section class="tournament-section">
+    <h2>Your Tournaments</h2>
+    <p class="small-note">Your tournaments are saved in this browser on this device.</p>
+    <div id="saved-tournaments">
+        <p class="small-note">You haven't created a tournament yet.</p>
+    </div>
+</section>
+
+<section class="tournament-section">
+    <h2>Example Tournament Format</h2>
+    <p>For a four-player tournament, the top two players can advance to the final after the league stage, depending on the format selected.</p>
+    <div class="tournament-card">
+        <h3>Example Semi-Finals</h3>
+        <p>1st place vs 3rd place</p>
+        <p>2nd place vs 4th place</p>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© Rebound Ball. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+const STORAGE_KEY = "reboundBallCustomTournaments";
+
+const form = document.getElementById("creator-form");
+const participantsBox = document.getElementById("participants");
+const savedBox = document.getElementById("saved-tournaments");
+const message = document.getElementById("creator-message");
+const typeSelect = document.getElementById("tournament-type");
+const formatSelect = document.getElementById("tournament-format");
+
+function getTournaments() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+        return [];
+    }
+}
+
+function saveTournaments(tournaments) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments));
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+typeSelect.addEventListener("change", () => {
+    document.getElementById("participant-label").textContent =
+        typeSelect.value === "Team" ? "Teams" : "Players";
+});
+
+document.getElementById("add-participant").addEventListener("click", () => {
+    const row = document.createElement("div");
+    row.className = "participant-row";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "participant-input";
+    input.placeholder = typeSelect.value === "Team" ? "Enter team name" : "Enter player name";
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "creator-button danger-button remove-participant";
+    remove.textContent = "Remove";
+
+    row.append(input, remove);
+    participantsBox.appendChild(row);
+});
+
+participantsBox.addEventListener("click", event => {
+    if (event.target.classList.contains("remove-participant")) {
+        if (participantsBox.children.length <= 2) {
+            message.textContent = "You need at least two participants.";
+            return;
+        }
+        event.target.closest(".participant-row").remove();
+        message.textContent = "";
+    }
+});
+
+function createRoundRobin(participants, doubleRound) {
+    let players = [...participants];
+
+    if (players.length % 2 !== 0) players.push(null);
+
+    const rounds = [];
+    const totalRounds = players.length - 1;
+    const half = players.length / 2;
+
+    for (let round = 0; round < totalRounds; round++) {
+        const matches = [];
+
+        for (let i = 0; i < half; i++) {
+            const home = players[i];
+            const away = players[players.length - 1 - i];
+
+            if (home && away) {
+                matches.push({
+                    home,
+                    away,
+                    homeScore: null,
+                    awayScore: null,
+                    played: false,
+                    round: round + 1
+                });
+            }
+        }
+
+        rounds.push(matches);
+
+        const fixed = players[0];
+        const rotating = players.slice(1);
+        rotating.unshift(rotating.pop());
+        players = [fixed, ...rotating];
+    }
+
+    let matches = rounds.flat();
+
+    if (doubleRound) {
+        const returnMatches = matches.map(match => ({
+            home: match.away,
+            away: match.home,
+            homeScore: null,
+            awayScore: null,
+            played: false,
+            round: match.round + totalRounds
+        }));
+        matches = matches.concat(returnMatches);
+    }
+
+    return matches;
+}
+
+function createKnockout(participants) {
+    const shuffled = [...participants];
+    const matches = [];
+
+    let size = 1;
+    while (size < shuffled.length) size *= 2;
+
+    const byes = size - shuffled.length;
+    let index = 0;
+    let round = 1;
+
+    while (index < shuffled.length) {
+        const remaining = shuffled.length - index;
+
+        if (remaining === 1) break;
+
+        const home = shuffled[index++];
+        const away = shuffled[index++];
+
+        matches.push({
+            home,
+            away,
+            homeScore: null,
+            awayScore: null,
+            played: false,
+            round
+        });
+    }
+
+    return {
+        matches,
+        byes,
+        note: byes
+            ? `${byes} participant(s) receive a first-round bye.`
+            : "No first-round byes."
+    };
+}
+
+function makeStandings(participants, matches) {
+    const table = participants.map(name => ({
+        name,
+        played: 0,
+        wins: 0,
+        draws: 0,
+        losses: 0,
+        goalsFor: 0,
+        goalsAgainst: 0,
+        points: 0
+    }));
+
+    matches.filter(match => match.played).forEach(match => {
+        const home = table.find(row => row.name === match.home);
+        const away = table.find(row => row.name === match.away);
+
+        if (!home || !away) return;
+
+        home.played++;
+        away.played++;
+
+        home.goalsFor += match.homeScore;
+        home.goalsAgainst += match.awayScore;
+        away.goalsFor += match.awayScore;
+        away.goalsAgainst += match.homeScore;
+
+        if (match.homeScore > match.awayScore) {
+            home.wins++;
+            away.losses++;
+            home.points += 3;
+        } else if (match.homeScore < match.awayScore) {
+            away.wins++;
+            home.losses++;
+            away.points += 3;
+        } else {
+            home.draws++;
+            away.draws++;
+            home.points++;
+            away.points++;
+        }
+    });
+
+    return table.sort((a, b) =>
+        b.points - a.points ||
+        (b.goalsFor - b.goalsAgainst) - (a.goalsFor - a.goalsAgainst) ||
+        b.goalsFor - a.goalsFor
+    );
+}
+
+function createTournament(data) {
+    const participants = data.participants;
+
+    if (data.format === "knockout") {
+        const knockout = createKnockout(participants);
+        data.matches = knockout.matches;
+        data.formatNote = knockout.note;
+    } else {
+        data.matches = createRoundRobin(
+            participants,
+            data.format === "home-away"
+        );
+        data.formatNote = "Fixtures generated successfully.";
+    }
+
+    data.id = Date.now().toString();
+    data.createdAt = new Date().toISOString();
+    return data;
+}
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("tournament-name").value.trim();
+    const participants = [...participantsBox.querySelectorAll("input")]
+        .map(input => input.value.trim())
+        .filter(Boolean);
+
+    if (!name) {
+        message.textContent = "Please enter a tournament name.";
+        return;
+    }
+
+    if (participants.length < 2) {
+        message.textContent = "Add at least two players or teams.";
+        return;
+    }
+
+    if (new Set(participants.map(p => p.toLowerCase())).size !== participants.length) {
+        message.textContent = "Each participant must have a unique name.";
+        return;
+    }
+
+    const tournament = createTournament({
+        name,
+        type: typeSelect.value,
+        format: formatSelect.value,
+        participants
+    });
+
+    const tournaments = getTournaments();
+    tournaments.push(tournament);
+    saveTournaments(tournaments);
+
+    form.reset();
+    participantsBox.innerHTML = `
+        <div class="participant-row">
+            <input type="text" class="participant-input" placeholder="Enter first player" required>
+            <button type="button" class="creator-button danger-button remove-participant">Remove</button>
+        </div>
+        <div class="participant-row">
+            <input type="text" class="participant-input" placeholder="Enter second player" required>
+            <button type="button" class="creator-button danger-button remove-participant">Remove</button>
+        </div>`;
+
+    document.getElementById("participant-label").textContent = "Players";
+    message.textContent = "Tournament created! Your fixtures are ready.";
+    renderTournaments(tournament.id);
+});
+
+function renderTournaments(openId = null) {
+    const tournaments = getTournaments();
+
+    if (!tournaments.length) {
+        savedBox.innerHTML = '<p class="small-note">You haven\'t created a tournament yet.</p>';
+        return;
+    }
+
+    savedBox.innerHTML = tournaments.map(t => `
+        <div class="saved-item">
+            <div>
+                <strong>${escapeHTML(t.name)}</strong><br>
+                <span class="small-note">${escapeHTML(t.type)} tournament · ${t.participants.length} participants</span>
+            </div>
+            <div>
+                <button class="creator-button secondary-button" onclick="openTournament('${t.id}')">View</button>
+                <button class="creator-button danger-button" onclick="deleteTournament('${t.id}')">Delete</button>
+            </div>
+        </div>
+        <div id="tournament-${t.id}" class="generated-area" ${openId === t.id ? "" : "hidden"}></div>
+    `).join("");
+
+    if (openId) openTournament(openId);
+}
+
+function openTournament(id) {
+    const tournaments = getTournaments();
+    const tournament = tournaments.find(t => t.id === id);
+    if (!tournament) return;
+
+    document.querySelectorAll(".generated-area").forEach(area => area.hidden = true);
+
+    const area = document.getElementById("tournament-" + id);
+    area.hidden = false;
+
+    const standings = makeStandings(tournament.participants, tournament.matches);
+
+    area.innerHTML = `
+        <div class="tournament-card">
+            <h2>${escapeHTML(tournament.name)}</h2>
+            <p>${escapeHTML(tournament.type)} tournament</p>
+            <p class="small-note">${escapeHTML(tournament.formatNote)}</p>
+            <button class="creator-button secondary-button" onclick="exportTournament('${id}')">Export tournament</button>
+        </div>
+
+        <h3>Fixtures and Results</h3>
+        ${tournament.matches.map((match, index) => `
+            <div class="match-card">
+                <strong>Round ${match.round}</strong><br>
+                ${escapeHTML(match.home)} vs ${escapeHTML(match.away)}
+                <div class="match-entry">
+                    <input type="number" min="0" step="1" id="home-${id}-${index}" placeholder="0" value="${match.played ? match.homeScore : ""}">
+                    <span>–</span>
+                    <input type="number" min="0" step="1" id="away-${id}-${index}" placeholder="0" value="${match.played ? match.awayScore : ""}">
+                    <button class="creator-button" onclick="saveScore('${id}',${index})">Save score</button>
+                    ${match.played ? '<span class="small-note">Result saved</span>' : ""}
+                </div>
+            </div>
+        `).join("")}
+
+        <h3>Standings</h3>
+        <div class="table-wrap">
+            <table class="tournament-table">
+                <thead>
+                    <tr>
+                        <th>Participant</th>
+                        <th>P</th>
+                        <th>W</th>
+                        <th>D</th>
+                        <th>L</th>
+                        <th>GF</th>
+                        <th>GA</th>
+                        <th>Pts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${standings.map(row => `
+                        <tr>
+                            <td>${escapeHTML(row.name)}</td>
+                            <td>${row.played}</td>
+                            <td>${row.wins}</td>
+                            <td>${row.draws}</td>
+                            <td>${row.losses}</td>
+                            <td>${row.goalsFor}</td>
+                            <td>${row.goalsAgainst}</td>
+                            <td><strong>${row.points}</strong></td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+        <p class="small-note">Standings use 3 points for a win, 1 for a draw and 0 for a loss. Goal difference breaks ties.</p>
+    `;
+}
+
+function saveScore(id, index) {
+    const tournaments = getTournaments();
+    const tournament = tournaments.find(t => t.id === id);
+    if (!tournament) return;
+
+    const homeInput = document.getElementById(`home-${id}-${index}`);
+    const awayInput = document.getElementById(`away-${id}-${index}`);
+
+    if (homeInput.value === "" || awayInput.value === "") {
+        alert("Enter both scores first.");
+        return;
+    }
+
+    const homeScore = Number(homeInput.value);
+    const awayScore = Number(awayInput.value);
+
+    if (!Number.isInteger(homeScore) || !Number.isInteger(awayScore) ||
+        homeScore < 0 || awayScore < 0) {
+        alert("Scores must be whole numbers of zero or more.");
+        return;
+    }
+
+    tournament.matches[index].homeScore = homeScore;
+    tournament.matches[index].awayScore = awayScore;
+    tournament.matches[index].played = true;
+
+    saveTournaments(tournaments);
+    openTournament(id);
+}
+
+function deleteTournament(id) {
+    if (!confirm("Are you sure you want to delete this tournament?")) return;
+
+    const tournaments = getTournaments().filter(t => t.id !== id);
+    saveTournaments(tournaments);
+    renderTournaments();
+}
+
+function exportTournament(id) {
+    const tournament = getTournaments().find(t => t.id === id);
+    if (!tournament) return;
+
+    const blob = new Blob(
+        [JSON.stringify(tournament, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = tournament.name.replace(/[^a-z0-9]/gi, "-") + ".json";
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+renderTournaments();
+</script>
+
+</body>
+</html>
