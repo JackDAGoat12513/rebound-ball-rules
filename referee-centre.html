@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referee Centre | Rebound Ball</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.ref-hero {
+    text-align:center;
+    padding:65px 20px;
+}
+.ref-hero h1 {
+    color:#ffd600;
+    font-size:clamp(2.2rem,6vw,3.6rem);
+    margin-bottom:12px;
+}
+.ref-section {
+    max-width:1000px;
+    margin:30px auto;
+    padding:25px;
+    background:#101d38;
+    border:1px solid #263d65;
+    border-radius:16px;
+}
+.ref-section h2 {
+    color:#ffd600;
+    margin-bottom:15px;
+}
+.ref-section h3 {
+    color:#ffd600;
+    margin:18px 0 8px;
+}
+.ref-section p,
+.ref-section li {
+    line-height:1.65;
+}
+.ref-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:14px;
+}
+.ref-card {
+    background:#17294a;
+    border:1px solid #304a75;
+    padding:18px;
+    border-radius:12px;
+}
+.ref-card h3 {
+    margin-top:0;
+}
+.ref-card ul {
+    padding-left:20px;
+}
+.card-blue {border-left:5px solid #398cff;}
+.card-yellow {border-left:5px solid #ffd600;}
+.card-red {border-left:5px solid #ed4b5b;}
+.ref-question {
+    background:#17294a;
+    border:1px solid #304a75;
+    border-radius:12px;
+    padding:18px;
+    margin:15px 0;
+}
+.ref-question legend {
+    font-weight:bold;
+    line-height:1.5;
+    margin-bottom:12px;
+}
+.ref-question label {
+    display:block;
+    padding:9px;
+    margin:6px 0;
+    background:#203657;
+    border-radius:8px;
+    cursor:pointer;
+}
+.ref-question label:hover {
+    background:#2b4770;
+}
+.ref-question input {
+    margin-right:8px;
+    accent-color:#ffd600;
+}
+.ref-button {
+    background:#ffd600;
+    color:#101a30;
+    border:0;
+    border-radius:9px;
+    padding:12px 18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:transform .2s,background .2s;
+}
+.ref-button:hover {
+    transform:translateY(-2px);
+    background:#ffe65c;
+}
+.ref-result {
+    margin-top:15px;
+    padding:15px;
+    border-radius:10px;
+    background:#17294a;
+    line-height:1.6;
+}
+.ref-result:empty {
+    display:none;
+}
+.ref-note {
+    color:#b8c7df;
+    font-size:.9rem;
+}
+.ref-list {
+    padding-left:22px;
+}
+.ref-list li {
+    margin-bottom:8px;
+}
+.ref-divider {
+    border:0;
+    border-top:1px solid #304a75;
+    margin:25px 0;
+}
+@media(max-width:600px) {
+    .ref-section {
+        margin:20px 10px;
+        padding:17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="site-logo">REBOUND <span>BALL</span></a>
+</header>
+
+<nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="how-to-play.html">How to Play</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="referee-centre.html">Referee Centre</a>
+    <a href="arena.html">The Arena</a>
+    <a href="official-rules.html">Official Rules</a>
+</nav>
+
+<main>
+
+<section class="ref-hero">
+    <h1>REFEREE CENTRE</h1>
+    <p>Learn the rules. Make the calls. Control the game.</p>
+</section>
+
+<section class="ref-section">
+    <h2>Welcome, Referee</h2>
+    <p>
+        The Referee Centre is where Rebound Ball referees learn their
+        responsibilities, understand the rules and test their knowledge.
+        A referee should be fair, confident and consistent throughout every match.
+    </p>
+
+    <div class="ref-grid">
+        <div class="ref-card">
+            <h3>Learn</h3>
+            <p>Study the important rules and referee responsibilities.</p>
+        </div>
+        <div class="ref-card">
+            <h3>Practise</h3>
+            <p>Try the practice quiz and understand your mistakes.</p>
+        </div>
+        <div class="ref-card">
+            <h3>Get Tested</h3>
+            <p>Take the 10-question referee certification exam.</p>
+        </div>
+    </div>
+</section>
+
+<section class="ref-section">
+    <h2>Referee Responsibilities</h2>
+    <ul class="ref-list">
+        <li>Make fair and consistent decisions.</li>
+        <li>Check that players understand the rules before the match.</li>
+        <li>Decide when a goal has been scored.</li>
+        <li>Watch for rule violations and award cards when necessary.</li>
+        <li>Control restarts after goals, cards and other stoppages.</li>
+        <li>Keep the match safe and under control.</li>
+        <li>Record the final score and any cards given.</li>
+        <li>Explain decisions calmly when players ask questions.</li>
+    </ul>
+</section>
+
+<section class="ref-section">
+    <h2>Starting a Match</h2>
+    <ol class="ref-list">
+        <li>Make sure the playing area and equipment are ready.</li>
+        <li>Check that both players are ready.</li>
+        <li>Decide who starts. The referee can decide, or both players can agree together.</li>
+        <li>Make sure players understand the starting rules.</li>
+        <li>Signal for the match to begin.</li>
+    </ol>
+</section>
+
+<section class="ref-section">
+    <h2>Important Rules to Know</h2>
+
+    <h3>Scoring Goals</h3>
+    <p>
+        The referee must watch the rebounder carefully. Contact with the
+        rebounder, frame or bar can count as a goal depending on the type
+        of contact and the official goal rules.
+    </p>
+
+    <h3>The MINE Rule</h3>
+    <p>
+        A player can call "MINE" when the ball is behind the rebounder.
+        The player must then take the ball back. If MINE is not called,
+        the opponent must cross halfway before challenging.
+    </p>
+
+    <h3>Hands and the Ball</h3>
+    <p>
+        Players cannot use their hands to play the ball. A referee may
+        permit a player to pick up and drop the ball in an allowed situation.
+    </p>
+
+    <h3>Walls and Ceiling</h3>
+    <p>
+        The playing area is enclosed by walls. The ceiling does not stop play;
+        the ball remains in play after hitting it.
+    </p>
+
+    <h3>Match Format</h3>
+    <p>
+        Standard matches are first to 3 goals. There is no win-by-two rule.
+        After a goal, the player who conceded starts the next play.
+    </p>
+</section>
+
+<section class="ref-section">
+    <h2>Cards and Penalties</h2>
+    <div class="ref-grid">
+        <div class="ref-card card-blue">
+            <h3>Blue Card</h3>
+            <p>
+                The defender restarts within 2 feet of the rebounder.
+                The attacker gets 3 dribbles from between halfway and the
+                far wall.
+            </p>
+        </div>
+
+        <div class="ref-card card-yellow">
+            <h3>Yellow Card</h3>
+            <p>
+                A penalty kick is taken from halfway. The player receiving
+                the yellow card kneels beside the rebounder.
+            </p>
+        </div>
+
+        <div class="ref-card card-red">
+            <h3>Red Card</h3>
+            <p>
+                The opponent receives 1 additional goal and the match ends.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="ref-section">
+    <h2>Referee Study Guide</h2>
+    <p>Use this quick checklist before taking the exam.</p>
+    <ul class="ref-list">
+        <li>Know how matches start.</li>
+        <li>Understand how goals are decided.</li>
+        <li>Know when and how MINE is called.</li>
+        <li>Remember that players cannot use their hands.</li>
+        <li>Know the difference between the three cards.</li>
+        <li>Understand where each restart takes place.</li>
+        <li>Remember that matches are first to 3, with no win-by-two.</li>
+        <li>Know that the player who conceded starts after a goal.</li>
+    </ul>
+    <p>
+        For the complete rules, visit
+        <a href="official-rules.html">Official Rules</a>.
+    </p>
+</section>
+
+<section class="ref-section">
+    <h2>Referee Practice Quiz</h2>
+    <p>Try these five questions. You can check your answers immediately.</p>
+
+    <form id="practice-quiz">
+
+        <fieldset class="ref-question">
+            <legend>1. How many goals does a player need to win a standard match?</legend>
+            <label><input type="radio" name="p1" value="a"> 2 goals</label>
+            <label><input type="radio" name="p1" value="b"> 3 goals</label>
+            <label><input type="radio" name="p1" value="c"> 5 goals</label>
+            <div class="ref-result" id="p1-result"></div>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>2. What happens if the ball hits the ceiling?</legend>
+            <label><input type="radio" name="p2" value="a"> Play continues</label>
+            <label><input type="radio" name="p2" value="b"> Play stops</label>
+            <label><input type="radio" name="p2" value="c"> The opponent scores</label>
+            <div class="ref-result" id="p2-result"></div>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>3. What must a player do after calling MINE?</legend>
+            <label><input type="radio" name="p3" value="a"> Pass the ball</label>
+            <label><input type="radio" name="p3" value="b"> Take the ball back</label>
+            <label><input type="radio" name="p3" value="c"> Leave the court</label>
+            <div class="ref-result" id="p3-result"></div>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>4. What does a yellow card result in?</legend>
+            <label><input type="radio" name="p4" value="a"> An automatic match win</label>
+            <label><input type="radio" name="p4" value="b"> A penalty kick from halfway</label>
+            <label><input type="radio" name="p4" value="c"> A normal restart</label>
+            <div class="ref-result" id="p4-result"></div>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>5. Who starts after a goal?</legend>
+            <label><input type="radio" name="p5" value="a"> The player who scored</label>
+            <label><input type="radio" name="p5" value="b"> The referee</label>
+            <label><input type="radio" name="p5" value="c"> The player who conceded</label>
+            <div class="ref-result" id="p5-result"></div>
+        </fieldset>
+
+        <button type="button" class="ref-button" id="check-practice">Check Answers</button>
+        <button type="reset" class="ref-button">Reset Quiz</button>
+        <div id="practice-score" class="ref-result" aria-live="polite"></div>
+    </form>
+</section>
+
+<section class="ref-section">
+    <h2>Referee Certification Exam</h2>
+    <p>
+        This exam contains 10 multiple-choice questions.
+        Answer every question and submit to see your score.
+    </p>
+    <p class="ref-note">Pass mark: 8 out of 10.</p>
+
+    <form id="certification-exam">
+
+        <fieldset class="ref-question">
+            <legend>1. What is the standard match-winning score?</legend>
+            <label><input type="radio" name="e1" value="a"> First to 2</label>
+            <label><input type="radio" name="e1" value="b"> First to 3</label>
+            <label><input type="radio" name="e1" value="c"> First to 4</label>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>2. Is there a win-by-two rule?</legend>
+            <label><input type="radio" name="e2" value="a"> Yes</label>
+            <label><input type="radio" name="e2" value="b"> No</label>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>3. What happens when the ball hits the ceiling?</legend>
+            <label><input type="radio" name="e3" value="a"> Play continues</label>
+            <label><input type="radio" name="e3" value="b"> The match ends</label>
+            <label><input type="radio" name="e3" value="c"> A penalty is awarded</label>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>4. When can a player call MINE?</legend>
+            <label><input type="radio" name="e4" value="a"> Whenever they want</label>
+            <label><input type="radio" name="e4" value="b"> When the ball is behind the rebounder</label>
+            <label><input type="radio" name="e4" value="c"> Only after scoring</label>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>5. What must happen after MINE is called?</legend>
+            <label><input type="radio" name="e5" value="a"> The player takes the ball back</label>
+            <label><input type="radio" name="e5" value="b"> The opponent takes a penalty</label>
+            <label><input type="radio" name="e5" value="c"> The match ends</label>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>6. How many dribbles does the attacker get after a blue card?</legend>
+            <label><input type="radio" name="e6" value="a"> 1</label>
+            <label><input type="radio" name="e6" value="b"> 2</label>
+            <label><input type="radio" name="e6" value="c"> 3</label>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>7. Where is a yellow-card penalty kick taken from?</legend>
+            <label><input type="radio" name="e7" value="a"> Beside the rebounder</label>
+            <label><input type="radio" name="e7" value="b"> Halfway</label>
+            <label><input type="radio" name="e7" value="c"> The far wall</label>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>8. What happens after a red card?</legend>
+            <label><input type="radio" name="e8" value="a"> The opponent gets one additional goal and the match ends</label>
+            <label><input type="radio" name="e8" value="b"> The match continues normally</label>
+            <label><input type="radio" name="e8" value="c"> Both players restart</label>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>9. Who starts after a goal?</legend>
+            <label><input type="radio" name="e9" value="a"> The player who scored</label>
+            <label><input type="radio" name="e9" value="b"> The player who conceded</label>
+            <label><input type="radio" name="e9" value="c"> The referee chooses every time</label>
+        </fieldset>
+
+        <fieldset class="ref-question">
+            <legend>10. What should a referee do when making a decision?</legend>
+            <label><input type="radio" name="e10" value="a"> Make a fair and consistent call</label>
+            <label><input type="radio" name="e10" value="b"> Always favour the home player</label>
+            <label><input type="radio" name="e10" value="c"> Let players decide every rule</label>
+        </fieldset>
+
+        <button type="submit" class="ref-button">Submit Certification Exam</button>
+        <button type="reset" class="ref-button">Reset Exam</button>
+        <div id="exam-result" class="ref-result" aria-live="polite"></div>
+    </form>
+</section>
+
+<section class="ref-section">
+    <h2>Official Rules</h2>
+    <p>
+        Always use the official rulebook if you need to check a decision.
+        The Referee Centre is a learning resource and does not replace the
+        official rules.
+    </p>
+    <a href="official-rules.html" class="ref-button">Read Official Rules</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© Rebound Ball. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+const practiceAnswers = {
+    p1: ["b", "A standard match is first to 3 goals."],
+    p2: ["a", "The ball remains in play after hitting the ceiling."],
+    p3: ["b", "A player who calls MINE must take the ball back."],
+    p4: ["b", "A yellow card results in a penalty kick from halfway."],
+    p5: ["c", "The player who conceded starts after a goal."]
+};
+
+document.getElementById("check-practice").addEventListener("click", () => {
+    let score = 0;
+    let answered = 0;
+
+    Object.entries(practiceAnswers).forEach(([name, answer]) => {
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const result = document.getElementById(name + "-result");
+
+        if (!selected) {
+            result.textContent = "Not answered. " + answer[1];
+            return;
+        }
+
+        answered++;
+
+        if (selected.value === answer[0]) {
+            score++;
+            result.textContent = "Correct! " + answer[1];
+        } else {
+            result.textContent = "Not quite. " + answer[1];
+        }
+    });
+
+    document.getElementById("practice-score").textContent =
+        `Your score: ${score}/5. You answered ${answered} of 5 questions.`;
+});
+
+document.getElementById("practice-quiz").addEventListener("reset", () => {
+    setTimeout(() => {
+        document.querySelectorAll("#practice-quiz .ref-result").forEach(el => {
+            el.textContent = "";
+        });
+    }, 0);
+});
+
+const examAnswers = {
+    e1: "b",
+    e2: "b",
+    e3: "a",
+    e4: "b",
+    e5: "a",
+    e6: "c",
+    e7: "b",
+    e8: "a",
+    e9: "b",
+    e10: "a"
+};
+
+document.getElementById("certification-exam").addEventListener("submit", event => {
+    event.preventDefault();
+
+    let score = 0;
+    let unanswered = [];
+
+    for (const [question, answer] of Object.entries(examAnswers)) {
+        const selected = document.querySelector(
+            `input[name="${question}"]:checked`
+        );
+
+        if (!selected) {
+            unanswered.push(question);
+        } else if (selected.value === answer) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("exam-result");
+
+    if (unanswered.length > 0) {
+        result.textContent =
+            `Please answer all questions. You have ${unanswered.length} unanswered.`;
+        return;
+    }
+
+    const passed = score >= 8;
+
+    result.innerHTML = `
+        <h3>${passed ? "Exam Passed!" : "Not Passed Yet"}</h3>
+        <p>Your score: <strong>${score}/10</strong></p>
+        <p>${passed
+            ? "Great work! You achieved the 8/10 pass mark."
+            : "You need at least 8/10. Review the study guide and try again."
+        }</p>
+        <p class="ref-note">This is a website practice exam, not an independently issued official qualification.</p>
+    `;
+
+    result.scrollIntoView({behavior:"smooth", block:"center"});
+});
+
+document.getElementById("certification-exam").addEventListener("reset", () => {
+    setTimeout(() => {
+        document.getElementById("exam-result").textContent = "";
+    }, 0);
+});
+</script>
+
+</body>
+</html>
