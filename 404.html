@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | Rebound Ball</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #080f24;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .error-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .error-card {
+      max-width: 650px;
+      width: 100%;
+      background: #101d3b;
+      border: 1px solid #263d70;
+      border-radius: 22px;
+      padding: 45px 25px;
+      box-shadow: 0 15px 50px rgba(0,0,0,.3);
+    }
+
+    .error-number {
+      font-size: clamp(90px, 20vw, 160px);
+      line-height: 1;
+      font-weight: 900;
+      color: #ffdf35;
+      text-shadow: 0 0 30px rgba(255,223,53,.2);
+      margin-bottom: 15px;
+    }
+
+    .error-card h1 {
+      font-size: clamp(25px, 5vw, 38px);
+      margin-bottom: 15px;
+    }
+
+    .error-card p {
+      color: #c2cee8;
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .error-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .error-actions a {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 10px;
+      background: #ffdf35;
+      color: #080f24;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .2s, background .2s;
+    }
+
+    .error-actions a:hover {
+      transform: translateY(-4px);
+      background: #ffe96e;
+    }
+
+    .error-actions a.secondary {
+      background: #183b79;
+      color: white;
+      border: 1px solid #3976db;
+    }
+
+    .error-actions a.secondary:hover {
+      background: #2455a4;
+    }
+
+    .error-footer {
+      text-align: center;
+      padding: 22px;
+      color: #91a3c6;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      .error-card {
+        padding: 35px 18px;
+      }
+
+      .error-actions {
+        flex-direction: column;
+      }
+
+      .error-actions a {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      REBOUND <span>BALL</span>
+    </a>
+  </header>
+
+  <main class="error-container">
+    <section class="error-card">
+      <div class="error-number">404</div>
+
+      <h1>Looks Like You're Out of Bounds!</h1>
+
+      <p>
+        The page you're looking for couldn't be found.
+        It may have moved, been removed, or the link may be incorrect.
+        Don't worry — there's still plenty of Rebound Ball to explore!
+      </p>
+
+      <div class="error-actions">
+        <a href="index.html">Back to Homepage</a>
+        <a href="official-rules.html" class="secondary">
+          Official Rules
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="error-footer">
+    © 2026 Rebound Ball. All rights reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
