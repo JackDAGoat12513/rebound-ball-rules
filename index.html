@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rebound Ball | Official Website</title>
+  <meta name="description" content="Welcome to the official Rebound Ball website. Learn the game, explore tournaments, train as a referee and discover the arena.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* HOMEPAGE DESIGN */
+    body {
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1001;
+      padding: 0;
+    }
+
+    .header-inner {
+      min-height: 76px;
+      padding: 12px 20px;
+    }
+
+    .site-logo {
+      text-decoration: none;
+      font-size: 25px;
+      letter-spacing: 2px;
+    }
+
+    .site-logo span {
+      color: var(--yellow);
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 76px;
+      z-index: 1000;
+      justify-content: center;
+    }
+
+    .menu-toggle {
+      display: none;
+      margin: 0 auto 10px;
+      background: var(--blue);
+    }
+
+    .hero {
+      width: 100%;
+      min-height: 490px;
+      margin: 0;
+      padding: 90px 20px;
+      border-radius: 0;
+      border: 0;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(22,140,255,.3), transparent 35%),
+        radial-gradient(circle at 15% 85%, rgba(255,213,42,.09), transparent 35%),
+        linear-gradient(135deg, #102b4c, #071426 75%);
+    }
+
+    .eyebrow {
+      color: var(--yellow);
+      font-weight: 900;
+      letter-spacing: 4px;
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 78px);
+      margin: 18px 0;
+      max-width: 900px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 18px;
+    }
+
+    .primary-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 25px;
+      background: var(--blue);
+      color: white;
+      border-radius: 10px;
+      font-weight: 900;
+      transition: .25s ease;
+    }
+
+    .primary-button:hover {
+      background: var(--yellow);
+      color: var(--navy);
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 8px 25px rgba(255,213,42,.2);
+    }
+
+    .container {
+      max-width: 1150px;
+      width: 92%;
+      margin: auto;
+      padding: 65px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      color: var(--yellow);
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      transition: .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--yellow);
+      box-shadow: 0 12px 28px rgba(22,140,255,.15);
+    }
+
+    .card .number {
+      color: var(--yellow);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .card h3 {
+      color: white;
+      font-size: 21px;
+      margin: 10px 0;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .card a {
+      font-weight: bold;
+    }
+
+    .about {
+      background: #0a1b30;
+      padding: 1px 0;
+    }
+
+    .announcement {
+      background: linear-gradient(120deg, #102c4b, #10213a);
+      border: 1px solid var(--blue);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .announcement h3 {
+      color: var(--yellow);
+      margin-top: 0;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 75px 20px;
+      margin: 0;
+      background: linear-gradient(120deg, #0b3157, #0b1c32);
+    }
+
+    .cta h2 {
+      color: var(--yellow);
+      font-size: 34px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    footer {
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer .site-logo {
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    /* REVEAL ANIMATIONS */
+    .reveal {
+      animation: pageFadeIn .8s ease both;
+    }
+
+    .card:nth-child(2) { animation-delay: .08s; }
+    .card:nth-child(3) { animation-delay: .16s; }
+    .card:nth-child(4) { animation-delay: .24s; }
+    .card:nth-child(5) { animation-delay: .32s; }
+
+    /* MOBILE NAVIGATION */
+    @media (max-width: 700px) {
+      .header-inner {
+        min-height: 65px;
+      }
+
+      .site-logo {
+        font-size: 21px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .site-nav {
+        display: none;
+        flex-direction: column;
+        position: sticky;
+        top: 65px;
+        padding: 12px;
+      }
+
+      .site-nav.open {
+        display: flex;
+      }
+
+      .site-nav a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero {
+        min-height: 390px;
+        padding: 65px 18px;
+      }
+
+      .container {
+        padding: 48px 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP LOGO: CLICK TO RETURN HOME -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html" aria-label="Rebound Ball homepage">
+        REBOUND <span>BALL</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <button class="menu-toggle" id="menu-toggle"
+          type="button" aria-expanded="false"
+          aria-controls="main-navigation">
+    ☰ MENU
+  </button>
+
+  <nav class="site-nav" id="main-navigation">
+    <a href="index.html">Home</a>
+    <a href="how-to-play.html">How to Play</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="referee-centre.html">Referee Centre</a>
+    <a href="arena.html">The Arena</a>
+    <a href="official-rules.html">Official Rules</a>
+  </nav>
+
+  <main class="page-content">
+
+    <!-- HERO -->
+    <section class="hero reveal">
+      <div class="eyebrow">WELCOME TO REBOUND BALL</div>
+
+      <h1>
+        ONE GAME.<br>
+        NO LIMITS.<br>
+        ALL SKILL.
+      </h1>
+
+      <p>
+        Welcome to the official home of Rebound Ball.
+        Discover the game, learn the rules, compete in tournaments
+        and explore everything Rebound Ball has to offer.
+      </p>
+
+      <a class="primary-button" href="how-to-play.html">
+        LEARN HOW TO PLAY
+      </a>
+    </section>
+
+    <!-- WELCOME -->
+    <section class="container reveal">
+      <div class="section-heading">
+        <h2>Welcome to Rebound Ball</h2>
+        <p>
+          A game built around skill, competition, creativity
+          and the excitement of every match.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="number">THE GAME</div>
+          <h3>What is Rebound Ball?</h3>
+          <p>
+            Rebound Ball is a competitive sport where players use
+            skill, movement and accuracy to score against their opponent.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="number">GET STARTED</div>
+          <h3>Learn to Play</h3>
+          <p>
+            New to Rebound Ball? Learn the equipment, basic gameplay,
+            scoring and important rules.
+          </p>
+          <a href="how-to-play.html">Start learning →</a>
+        </div>
+
+        <div class="card">
+          <div class="number">COMPETE</div>
+          <h3>Take Part</h3>
+          <p>
+            Discover individual and team tournaments,
+            match formats and competition information.
+          </p>
+          <a href="tournaments.html">Explore tournaments →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBSITE SECTIONS -->
+    <section class="about">
+      <div class="container reveal">
+
+        <div class="section-heading">
+          <h2>Explore the Website</h2>
+          <p>
+            Everything you need to understand, play
+            and follow Rebound Ball.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <div class="card">
+            <div class="number">01</div>
+            <h3>How to Play</h3>
+            <p>
+              Learn the basics of Rebound Ball, including
+              gameplay, scoring and how to begin.
+            </p>
+            <a href="how-to-play.html">Visit How to Play →</a>
+          </div>
+
+          <div class="card">
+            <div class="number">02</div>
+            <h3>Tournaments</h3>
+            <p>
+              Explore individual and team competitions,
+              fixtures, standings and results.
+            </p>
+            <a href="tournaments.html">Visit Tournaments →</a>
+          </div>
+
+          <div class="card">
+            <div class="number">03</div>
+            <h3>Referee Centre</h3>
+            <p>
+              Learn referee responsibilities, study the rules
+              and test your knowledge with quizzes and exams.
+            </p>
+            <a href="referee-centre.html">Visit Referee Centre →</a>
+          </div>
+
+          <div class="card">
+            <div class="number">04</div>
+            <h3>The Arena</h3>
+            <p>
+              Explore the Rebound Ball court, rebounder
+              and playing area through an interactive diagram.
+            </p>
+            <a href="arena.html">Enter The Arena →</a>
+          </div>
+
+          <div class="card">
+            <div class="number">05</div>
+            <h3>Official Rules</h3>
+            <p>
+              Read the official rulebook, including gameplay,
+              scoring, MINE, cards and referee decisions.
+            </p>
+            <a href="official-rules.html">Read Official Rules →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="container reveal">
+      <div class="section-heading">
+        <h2>Announcements & Rule Updates</h2>
+        <p>Important news and updates from Rebound Ball.</p>
+      </div>
+
+      <div class="announcement">
+        <h3>Welcome to the Rebound Ball Website!</h3>
+        <p>
+          The official Rebound Ball website is here.
+          Explore the different sections to learn about the sport,
+          discover tournaments, study the rules and explore the arena.
+        </p>
+        <p>
+          Check back for future announcements, competition news
+          and rule updates.
+        </p>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta reveal">
+      <h2>Ready to Play?</h2>
+      <p>
+        Learn the rules, practise your skills
+        and get ready to compete in Rebound Ball.
+      </p>
+      <a class="primary-button" href="how-to-play.html">
+        GET STARTED
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <a class="site-logo" href="index.html">
+      REBOUND <span>BALL</span>
+    </a>
+
+    <p>ONE GAME. NO LIMITS. ALL SKILL.</p>
+
+    <p>
+      <a href="official-rules.html">Official Rules</a>
+      &nbsp; | &nbsp;
+      <a href="how-to-play.html">How to Play</a>
+      &nbsp; | &nbsp;
+      <a href="tournaments.html">Tournaments</a>
+    </p>
+
+    <p>© Rebound Ball. All rights reserved.</p>
+  </footer>
+
+  <!-- WEBSITE INTERACTIONS -->
+  <script src="script.js"></script>
+
+  <script>
+    // MOBILE MENU
+    const menuButton = document.getElementById("menu-toggle");
+    const navigation = document.getElementById("main-navigation");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "✕ CLOSE" : "☰ MENU";
+    });
+
+    // Close the mobile menu after choosing a page.
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰ MENU";
+      });
+    });
+  </script>
+
+</body>
+</html>
