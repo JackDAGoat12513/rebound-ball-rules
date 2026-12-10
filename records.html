@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Private Player Records | Rebound Ball</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
+header{background:#050e1b;padding:20px;text-align:center;border-bottom:2px solid #168cff}
+.logo{font-size:25px;font-weight:900;color:white;text-decoration:none}
+.logo span{color:#168cff}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;padding:14px;background:#0b1c32}
+nav a{color:#dceaff;text-decoration:none;font-size:13px;font-weight:bold}
+nav a:hover{color:#ffd52a}
+.hero{text-align:center;padding:45px 20px;background:linear-gradient(120deg,#071426,#103966)}
+.hero h1{font-size:clamp(35px,7vw,55px);margin:10px 0}
+.hero h1 span{color:#168cff}
+.hero p{color:#b7c7df}
+main{max-width:950px;margin:auto;padding:30px 16px 60px}
+.privacy{background:#102b31;border:1px solid #27765f;border-radius:10px;padding:13px;margin-bottom:25px;color:#c8f5df;font-size:14px}
+.add-panel,.player-card{background:#10243d;border:1px solid #29415f;border-radius:14px;padding:20px;margin-bottom:20px}
+h2{color:#ffd52a;margin-top:0}
+.add-row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:180px;padding:13px;border-radius:8px;border:1px solid #355171;background:#071426;color:white;font-size:16px}
+button{border:0;border-radius:8px;padding:12px 17px;background:#168cff;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#ffd52a;color:#071426}
+.player-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.player-heading h2{margin:0;font-size:23px;color:white;overflow-wrap:anywhere}
+.delete{background:#8c303b;padding:8px 11px;font-size:12px}
+.counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.counter{background:#091a30;border:1px solid #29415f;border-radius:11px;padding:15px;text-align:center}
+.counter-name{font-size:14px;color:#b7c7df;font-weight:bold;min-height:35px;display:flex;align-items:center;justify-content:center}
+.counter-value{font-size:35px;font-weight:900;color:#ffd52a;margin:8px 0}
+.counter-buttons{display:flex;justify-content:center;gap:12px}
+.counter-buttons button{width:46px;height:40px;padding:0;font-size:22px}
+.counter-buttons .minus{background:#29415f}
+.empty{text-align:center;color:#b7c7df;padding:35px 15px;background:#10243d;border-radius:12px}
+footer{text-align:center;padding:25px;background:#050e1b;color:#a9bad0}
+@media(max-width:480px){.counters{grid-template-columns:1fr}.player-heading h2{font-size:19px}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="index.html">REBOUND <span>BALL</span></a>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="how-to-play.html">How to Play</a>
+<a href="tournaments.html">Tournaments</a>
+<a href="referee-centre.html">Referee Centre</a>
+<a href="arena.html">The Arena</a>
+<a href="official-rules.html">Official Rules</a>
+</nav>
+
+<div class="hero">
+<div style="color:#ffd52a;font-size:12px;font-weight:bold;letter-spacing:3px">YOUR PERSONAL RECORD BOOK</div>
+<h1>PLAYER <span>RECORDS</span></h1>
+<p>Track everyone's Rebound Ball achievements.</p>
+</div>
+
+<main>
+<div class="privacy">
+🔒 Private to this browser. Your records are saved on this device and are not shared with other visitors.
+</div>
+
+<section class="add-panel">
+<h2>Add a Player</h2>
+<form id="addForm" class="add-row">
+<input id="playerName" maxlength="35" placeholder="Enter player name..." required>
+<button type="submit">+ Add Player</button>
+</form>
+</section>
+
+<section id="players"></section>
+<div id="emptyMessage" class="empty">No players added yet. Add your first player above!</div>
+</main>
+
+<footer>REBOUND BALL · PRIVATE PLAYER RECORDS</footer>
+
+<script>
+(() => {
+  const KEY = "reboundBallPlayerCounters_v1";
+  const categories = [
+    {key:"wins",label:"Wins",emoji:"🏆"},
+    {key:"goals",label:"Goals",emoji:"⚽"},
+    {key:"tournaments",label:"Whole Tournament Wins",emoji:"🥇"},
+    {key:"cards",label:"Cards",emoji:"🟨"}
+  ];
+
+  const playersElement = document.getElementById("players");
+  const emptyMessage = document.getElementById("emptyMessage");
+  const form = document.getElementById("addForm");
+  const nameInput = document.getElementById("playerName");
+
+  function loadPlayers(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if(!Array.isArray(saved)) return [];
+      return saved.filter(p =>
+        p && typeof p.id === "string" &&
+        typeof p.name === "string" &&
+        p.counts && categories.every(c =>
+          Number.isSafeInteger(p.counts[c.key]) && p.counts[c.key] >= 0
+        )
+      );
+    }catch{
+      return [];
+    }
+  }
+
+  let players = loadPlayers();
+
+  function save(){
+    try{
+      localStorage.setItem(KEY,JSON.stringify(players));
+      render();
+    }catch{
+      alert("Could not save your records. Check your browser storage.");
+    }
+  }
+
+  function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,c=>({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[c]);
+  }
+
+  function render(){
+    emptyMessage.hidden = players.length > 0;
+
+    playersElement.innerHTML = players.map(player => `
+      <article class="player-card">
+        <div class="player-heading">
+          <h2>${escapeHTML(player.name)}</h2>
+          <button class="delete" data-delete="${player.id}">Remove Player</button>
+        </div>
+        <div class="counters">
+          ${categories.map(category => `
+            <div class="counter">
+              <div class="counter-name">${category.emoji} ${category.label}</div>
+              <div class="counter-value">${player.counts[category.key]}</div>
+              <div class="counter-buttons">
+                <button class="minus" data-change="-1" data-player="${player.id}" data-category="${category.key}" aria-label="Decrease ${category.label}">−</button>
+                <button data-change="1" data-player="${player.id}" data-category="${category.key}" aria-label="Increase ${category.label}">+</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </article>
+    `).join("");
+  }
+
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const name = nameInput.value.trim();
+    if(!name) return;
+
+    if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+      alert("That player has already been added.");
+      return;
+    }
+
+    players.push({
+      id:Date.now().toString(36)+Math.random().toString(36).slice(2),
+      name,
+      counts:{wins:0,goals:0,tournaments:0,cards:0}
+    });
+
+    nameInput.value="";
+    save();
+  });
+
+  playersElement.addEventListener("click",event=>{
+    const button = event.target.closest("button");
+    if(!button) return;
+
+    if(button.dataset.delete){
+      const player = players.find(p=>p.id===button.dataset.delete);
+      if(!player) return;
+      if(!confirm(`Remove ${player.name} and all their records?`)) return;
+      players=players.filter(p=>p.id!==button.dataset.delete);
+      save();
+      return;
+    }
+
+    if(button.dataset.change){
+      const player=players.find(p=>p.id===button.dataset.player);
+      const category=button.dataset.category;
+      if(!player || !categories.some(c=>c.key===category)) return;
+
+      player.counts[category]=Math.max(
+        0,player.counts[category]+Number(button.dataset.change)
+      );
+      save();
+    }
+  });
+
+  render();
+})();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
