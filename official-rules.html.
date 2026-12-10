@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152f">
+  <title>Official Rules | Rebound Ball</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .rules-hero {
+      text-align: center;
+      padding: 55px 20px 35px;
+    }
+
+    .rules-hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      margin-bottom: 12px;
+    }
+
+    .rules-hero h1 span { color: #ffd43b; }
+
+    .rules-hero p {
+      max-width: 680px;
+      margin: auto;
+      color: #c4d2e8;
+      line-height: 1.7;
+    }
+
+    .rules-container {
+      max-width: 1000px;
+      padding: 20px;
+      margin: auto;
+    }
+
+    .rules-section {
+      margin: 35px 0;
+      padding: 25px;
+      background: #10284c;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px;
+    }
+
+    .rules-section h2 {
+      color: #ffd43b;
+      margin-bottom: 15px;
+    }
+
+    .rules-section p {
+      color: #d6e2f5;
+      line-height: 1.7;
+    }
+
+    .rules-list {
+      padding-left: 24px;
+      color: #d6e2f5;
+    }
+
+    .rules-list li {
+      padding: 9px 0;
+      line-height: 1.65;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .rules-list li:last-child { border-bottom: 0; }
+
+    .rule-search-box {
+      background: #10284c;
+      padding: 25px;
+      border: 1px solid rgba(255,212,59,.35);
+      border-radius: 16px;
+      margin: 25px 0 35px;
+    }
+
+    .rule-search-box h2 {
+      color: #ffd43b;
+      margin-bottom: 10px;
+    }
+
+    .rule-search-box p {
+      color: #c4d2e8;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .rule-search-box input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #47648b;
+      border-radius: 9px;
+      background: #07152f;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .rule-search-box input:focus {
+      outline: 2px solid #ffd43b;
+    }
+
+    .rule-results {
+      margin-top: 15px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rule-result {
+      text-align: left;
+      width: 100%;
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 10px;
+      background: #0b1d3b;
+      color: white;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .rule-result:hover,
+    .rule-result.active {
+      border-color: #ffd43b;
+      background: #17345d;
+    }
+
+    .rule-result strong {
+      display: block;
+      color: #ffd43b;
+      margin-bottom: 5px;
+    }
+
+    .rule-result span {
+      color: #c4d2e8;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .rule-detail {
+      display: none;
+      margin-top: 15px;
+      padding: 18px;
+      background: #07152f;
+      border-left: 4px solid #ffd43b;
+      border-radius: 8px;
+      color: #d6e2f5;
+      line-height: 1.7;
+    }
+
+    .rule-detail.visible { display: block; }
+
+    .rule-detail h3 {
+      color: #ffd43b;
+      margin-bottom: 8px;
+    }
+
+    .no-results {
+      color: #ffd43b;
+      padding: 12px 0;
+      display: none;
+    }
+
+    .card-explanation {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .card-item {
+      background: #0b1d3b;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .card-item h3 { margin-bottom: 8px; }
+    .card-item p {
+      font-size: .93rem;
+      margin: 0;
+    }
+
+    .blue-title { color: #58a6ff; }
+    .yellow-title { color: #ffd43b; }
+    .red-title { color: #ff6666; }
+
+    .rules-note {
+      border-left: 4px solid #ffd43b;
+      padding: 15px 18px;
+      background: #0b1d3b;
+      border-radius: 8px;
+      margin-top: 18px;
+    }
+
+    .rules-note p { margin: 0; }
+
+    .rules-cta {
+      text-align: center;
+      padding: 35px 20px 55px;
+    }
+
+    @media(max-width:600px) {
+      .rules-section { padding: 18px; }
+      .rule-search-box { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">REBOUND <span>BALL</span></a>
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+  </header>
+
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="how-to-play.html">How to Play</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="referee-centre.html">Referee Centre</a>
+    <a href="arena.html">The Arena</a>
+    <a href="official-rules.html" aria-current="page">Official Rules</a>
+  </nav>
+
+  <main>
+    <section class="rules-hero">
+      <h1>OFFICIAL <span>RULES</span></h1>
+      <p>
+        The official Rebound Ball rulebook. Learn how matches work,
+        how goals are scored, how restarts happen and how referees
+        manage the game.
+      </p>
+    </section>
+
+    <div class="rules-container">
+
+      <section class="rule-search-box">
+        <h2>Rule Finder</h2>
+        <p>Search for a rule using a keyword, such as MINE, goals, Blue Card or penalty.</p>
+
+        <input
+          type="search"
+          id="rule-search"
+          placeholder="Search the official rules..."
+          aria-label="Search official rules"
+        >
+
+        <div class="rule-results" id="rule-results">
+          <button class="rule-result" type="button" data-rule="0">
+            <strong>Rule 1 – Match Format</strong>
+            <span>Standard 1v1 matches and substitutions.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="1">
+            <strong>Rule 2 – Equipment</strong>
+            <span>The ball and required playing equipment.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="2">
+            <strong>Rule 3 – Starting a Match</strong>
+            <span>How the first possession is decided.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="3">
+            <strong>Rule 4 – Scoring Goals</strong>
+            <span>How the rebounder, frame and bar count.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="4">
+            <strong>Rule 5 – Winning</strong>
+            <span>First to three goals wins.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="5">
+            <strong>Rule 6 – The MINE Rule</strong>
+            <span>What happens when the ball gets behind the rebounder.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="6">
+            <strong>Rule 7 – Walls and Ceiling</strong>
+            <span>Playing off the walls and ceiling.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="7">
+            <strong>Rule 8 – Using Hands</strong>
+            <span>When hands are and are not allowed.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="8">
+            <strong>Rule 9 – Blue Card</strong>
+            <span>The Blue Card restart.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="9">
+            <strong>Rule 10 – Yellow Card</strong>
+            <span>The Yellow Card penalty.</span>
+          </button>
+          <button class="rule-result" type="button" data-rule="10">
+            <strong>Rule 11 – Red Card</strong>
+            <span>The Red Card and match-ending penalty.</span>
+          </button>
+        </div>
+
+        <p class="no-results" id="no-results">No matching rules found. Try another search.</p>
+
+        <div class="rule-detail" id="rule-detail" aria-live="polite">
+          <h3 id="detail-title"></h3>
+          <p id="detail-text"></p>
+        </div>
+      </section>
+
+      <section class="rules-section">
+        <h2>1. Match Format</h2>
+        <ol class="rules-list">
+          <li>Standard Rebound Ball is played one versus one (1v1).</li>
+          <li>There are no substitutions in a standard 1v1 match.</li>
+          <li>Other formats, such as 2v2 or 3v3, may be used when agreed for an event.</li>
+        </ol>
+      </section>
+
+      <section class="rules-section">
+        <h2>2. Equipment</h2>
+        <ol class="rules-list">
+          <li>Rebound Ball uses a foam indoor soccer ball.</li>
+          <li>Players should wear suitable footwear for the playing surface.</li>
+          <li>The court is enclosed by walls and has one rebounder.</li>
+        </ol>
+      </section>
+
+      <section class="rules-section">
+        <h2>3. Starting a Match</h2>
+        <ol class="rules-list">
+          <li>The referee decides who starts, or the players can agree together.</li>
+          <li>The referee should make sure both players are ready before play begins.</li>
+          <li>After a goal, the player who conceded the goal starts the next play.</li>
+        </ol>
+      </section>
+
+      <section class="rules-section">
+        <h2>4. Scoring Goals</h2>
+        <ol class="rules-list">
+          <li>Players score by hitting the rebounder.</li>
+          <li>Contact with the rebounder, frame or bar can count as a goal depending on the type of contact.</li>
+          <li>The referee makes the final decision on whether a goal counts.</li>
+        </ol>
+        <div class="rules-note">
+          <p>For disputed goals, the referee's decision is final.</p>
+        </div>
+      </section>
+
+      <section class="rules-section">
+        <h2>5. Winning a Match</h2>
+        <ol class="rules-list">
+          <li>A standard match is first to three goals.</li>
+          <li>There is no win-by-two requirement.</li>
+          <li>The first player to reach three goals wins the match, unless a special penalty ends the match earlier.</li>
+        </ol>
+      </section>
+
+      <section class="rules-section">
+        <h2>6. The MINE Rule</h2>
+        <ol class="rules-list">
+          <li>The MINE rule applies when the ball goes behind the rebounder.</li>
+          <li>A player must call "MINE" to use the rule.</li>
+          <li>After calling MINE, the player must take the ball back.</li>
+          <li>If MINE is not called, the opponent must cross halfway before challenging for the ball.</li>
+        </ol>
+      </section>
+
+      <section class="rules-section">
+        <h2>7. Walls and Ceiling</h2>
+        <ol class="rules-list">
+          <li>The court is enclosed by walls.</li>
+          <li>Players can use the walls as part of normal play.</li>
+          <li>Deliberately using a side-wall shot as a scoring attempt is considered disrespectful.</li>
+          <li>If the ball hits the ceiling, play continues.</li>
+        </ol>
+      </section>
+
+      <section class="rules-section">
+        <h2>8. Using Hands</h2>
+        <ol class="rules-list">
+          <li>Players cannot use their hands during normal play.</li>
+          <li>A referee may allow a player to pick up and drop the ball in a specific situation.</li>
+          <li>Players must follow the referee's instructions when this exception is used.</li>
+        </ol>
+      </section>
+
+      <section class="rules-section">
+        <h2>9. Cards and Penalties</h2>
+        <p>Referees use three types of cards to manage rule violations.</p>
+
+        <div class="card-explanation">
+          <div class="card-item">
+            <h3 class="blue-title">Blue Card</h3>
+            <p>
+              The defender restarts within two feet of the rebounder.
+              The attacker receives three dribbles from between halfway
+              and the far wall.
+            </p>
+          </div>
+
+          <div class="card-item">
+            <h3 class="yellow-title">Yellow Card</h3>
+            <p>
+              A penalty kick is taken from halfway.
+              The player receiving the yellow card kneels beside the rebounder.
+            </p>
+          </div>
+
+          <div class="card-item">
+            <h3 class="red-title">Red Card</h3>
+            <p>
+              The opponent receives one additional goal and the match ends.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rules-section">
+        <h2>10. Referee Responsibilities</h2>
+        <ol class="rules-list">
+          <li>The referee manages the match and makes decisions about rules.</li>
+          <li>The referee decides whether a goal counts.</li>
+          <li>The referee manages cards, penalties and restarts.</li>
+          <li>Players must respect the referee's decisions.</li>
+        </ol>
+      </section>
+
+      <section class="rules-section">
+        <h2>11. Fair Play</h2>
+        <ol class="rules-list">
+          <li>Players should respect each other throughout the match.</li>
+          <li>Players should not deliberately use side-wall shots to score.</li>
+          <li>Players should follow the referee's instructions.</li>
+          <li>Unsporting behaviour may result in a card or penalty.</li>
+        </ol>
+      </section>
+
+      <section class="rules-section">
+        <h2>12. Rule Decisions</h2>
+        <ol class="rules-list">
+          <li>The referee is responsible for applying the rules during a match.</li>
+          <li>Players should ask the referee if they are unsure about a decision.</li>
+          <li>Organisers should make sure players understand the rules before a tournament.</li>
+        </ol>
+      </section>
+
+      <section class="rules-note">
+        <p>
+          <strong>Important:</strong> This page presents the current Rebound Ball
+          rules recorded for the website. If a rule is changed or clarified,
+          the official rulebook should be updated to match.
+        </p>
+      </section>
+
+    </div>
+
+    <section class="rules-cta">
+      <h2>Ready to learn the game?</h2>
+      <p>Visit How to Play for a beginner-friendly guide.</p>
+      <a class="btn" href="how-to-play.html">How to Play</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© Rebound Ball. All rights reserved.</p>
+    <p>One Game. No Limits. All Skill.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    const ruleData = [
+      ["Match Format", "Standard Rebound Ball is 1v1 with no substitutions. Other formats may be used when agreed for an event."],
+      ["Equipment", "Rebound Ball uses a foam indoor soccer ball, a court enclosed by walls and one rebounder."],
+      ["Starting a Match", "The referee decides who starts, or the players agree together. After a goal, the player who conceded starts the next play."],
+      ["Scoring Goals", "Players score by hitting the rebounder. Contact with the rebounder, frame or bar can count depending on the type of contact. The referee makes the final decision."],
+      ["Winning", "A standard match is first to three goals. There is no win-by-two requirement."],
+      ["The MINE Rule", "When the ball goes behind the rebounder, a player can call MINE and take the ball back. Without a MINE call, the opponent must cross halfway before challenging."],
+      ["Walls and Ceiling", "The court is enclosed by walls. Players can use walls during play. A ceiling hit does not stop play. Deliberate side-wall scoring attempts are disrespectful."],
+      ["Using Hands", "Hands are not allowed during normal play. A referee may permit a player to pick up and drop the ball in a specific situation."],
+      ["Blue Card", "The defender restarts within two feet of the rebounder. The attacker receives three dribbles from between halfway and the far wall."],
+      ["Yellow Card", "A penalty kick is taken from halfway. The player receiving the yellow card kneels beside the rebounder."],
+      ["Red Card", "The opponent receives one additional goal and the match ends."]
+    ];
+
+    const searchInput = document.getElementById("rule-search");
+    const resultButtons = [...document.querySelectorAll(".rule-result")];
+    const detailPanel = document.getElementById("rule-detail");
+    const detailTitle = document.getElementById("detail-title");
+    const detailText = document.getElementById("detail-text");
+    const noResults = document.getElementById("no-results");
+
+    function showRule(index) {
+      const rule = ruleData[index];
+      if (!rule) return;
+
+      resultButtons.forEach(button => button.classList.remove("active"));
+      resultButtons.find(button => Number(button.dataset.rule) === index)
+        ?.classList.add("active");
+
+      detailTitle.textContent = rule[0];
+      detailText.textContent = rule[1];
+      detailPanel.classList.add("visible");
+    }
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      resultButtons.forEach(button => {
+        const index = Number(button.dataset.rule);
+        const searchableText = (
+          button.textContent + " " + ruleData[index].join(" ")
+        ).toLowerCase();
+
+        const matches = searchableText.includes(query);
+        button.hidden = !matches;
+        if (matches) visibleCount++;
+      });
+
+      noResults.style.display = visibleCount === 0 ? "block" : "none";
+
+      if (query === "") {
+        detailPanel.classList.remove("visible");
+        resultButtons.forEach(button => button.classList.remove("active"));
+      }
+    });
+
+    resultButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        showRule(Number(button.dataset.rule));
+      });
+    });
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".site-nav");
+
+    if (menuToggle && navigation) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navigation.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+    }
+  </script>
+
+</body>
+</html>
